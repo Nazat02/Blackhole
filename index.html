@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blackhole: fly around a spinning black hole</title>
+<meta name="claude:search" content="Landing page for Blackhole, an interactive real-time Kerr black hole simulator. Dark glass, cosmic look over the simulator’s own procedural Milky Way, nebulae and starfield. Explains lensing, the photon ring, frame dragging, a mass selector for stellar, Sagittarius A* and M87* black holes, every control, the experiment lab with eight objects and four scenarios, and a FAQ on how the physics works. Similar to a black hole simulator or general relativity visualisation site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#fff;--muted:rgba(235,235,245,.78);--faint:rgba(235,235,245,.34);--tint:#0a84ff;--tint-2:#4aa3ff;--ember:#ffb35c;
+--hair:rgba(255,255,255,.1);--fill:rgba(255,255,255,.06);
+--glass:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07));
+--shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 1px 0 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 28px rgba(255,255,255,.04),0 28px 72px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.5);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Segoe UI",sans-serif;
+--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth;background:#000}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--ink);font:16px/1.5 var(--font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--tint-2);outline-offset:3px;border-radius:12px}
+#stars,#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:rgba(0,0,0,.28)}
+main,header,footer{position:relative;z-index:2}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 50% 50%,rgba(0,0,0,.5),transparent 75%)}
+.lede,.sub{text-shadow:0 1px 14px rgba(0,0,0,.65)}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(pointer:coarse){nav .btn{min-height:44px}.seg button{min-height:44px}nav .links a{padding:12px 14px}}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.glass{background:var(--glass);border:1px solid var(--hair);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(18,18,20,.92)}}
+
+/* nav */
+nav{position:fixed;z-index:10;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(700px,100% - 24px);
+display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 16px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-.02em}
+.brand .ic{color:var(--ember)}
+nav .links{display:flex;gap:4px}
+nav .links a{padding:8px 12px;border-radius:999px;font-size:.88rem;color:var(--muted);transition:background .2s,color .2s}
+nav .links a:hover{background:var(--fill);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;transition:transform .25s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(180deg,#2b95ff,#0a84ff);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 30px rgba(10,132,255,.35)}
+.btn.main:hover{background:linear-gradient(180deg,#4aa3ff,#1a8cff)}
+.btn.soft{background:var(--fill);border-color:var(--hair);color:var(--ink)}
+.btn.soft:hover{background:rgba(255,255,255,.11)}
+nav .btn{padding:9px 16px;font-size:.88rem}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:120px 0 72px}
+.hero .copy{position:relative;z-index:2;max-width:780px;margin-inline:auto;text-align:center}.hero .cta{justify-content:center}
+h1{font-size:clamp(2.6rem,6.4vw,4.9rem);font-weight:700;letter-spacing:-.04em;line-height:1;
+background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.6));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:22px;font-size:clamp(1.02rem,1.2vw + .7rem,1.2rem);color:var(--muted);max-width:46ch;margin-inline:auto}
+.cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:8px 14px;border-radius:999px;font-size:.82rem;color:var(--muted)}
+.chip .ic{width:16px;height:16px;color:var(--tint-2)}
+
+
+/* sections */
+section{padding:clamp(72px,11vw,140px) 0}
+.split{display:grid;gap:40px;grid-template-columns:1fr}
+@media(min-width:880px){.split{grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}.split.flip{grid-template-columns:1.2fr .8fr}}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:700;letter-spacing:-.035em;line-height:1.06}
+.sub{margin-top:16px;color:var(--muted);max-width:42ch}
+.list{border-radius:28px;overflow:hidden}
+.row{display:flex;gap:16px;padding:20px 22px;align-items:flex-start}
+.row+.row{border-top:1px solid var(--hair)}
+.row .ic{margin-top:2px;color:var(--ember)}
+.row h3{font-size:1rem;font-weight:600;letter-spacing:-.015em}
+.row p{margin-top:4px;color:var(--muted);font-size:.93rem;max-width:52ch}
+
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;margin-top:28px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{font:inherit;font-size:.9rem;font-weight:500;color:var(--muted);background:transparent;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s var(--ease),color .2s}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.16);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.stat{border-radius:28px;padding:28px;display:grid;gap:22px}
+.stat .k{font-size:.85rem;color:var(--faint)}
+.stat .v{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;letter-spacing:-.03em;margin-top:2px}
+.stat .c{color:var(--muted);font-size:.93rem;margin-top:2px}
+.stat .g+.g{border-top:1px solid var(--hair);padding-top:22px}
+.scale{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:14px}
+.scale i{display:block;height:100%;width:var(--w,10%);border-radius:3px;background:linear-gradient(90deg,var(--tint),var(--ember));transition:width .8s var(--ease)}
+
+.lab{border-radius:28px;padding:20px}
+.lab svg{display:block;width:100%;height:auto}
+.facts{padding:0 0 clamp(24px,4vw,48px)}
+.facts .glass{border-radius:28px;display:grid;grid-template-columns:repeat(2,1fr);overflow:hidden}
+.fact{padding:20px 22px;border-top:1px solid var(--hair)}
+.fact:nth-child(-n+2){border-top:0}.fact:nth-child(even){border-left:1px solid var(--hair)}
+.fact b{display:block;font-weight:600;font-size:1.05rem;letter-spacing:-.02em}
+.fact span{display:block;margin-top:2px;color:var(--muted);font-size:.88rem}
+@media(min-width:880px){.facts .glass{grid-template-columns:repeat(4,1fr)}.fact{border-top:0}.fact:nth-child(even){border-left:0}.fact+.fact{border-left:1px solid var(--hair)}}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:40px}
+@media(min-width:1000px){#controls .tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{border-radius:24px;padding:22px}
+.tile .ic{color:var(--ember)}.tile .ic+h3{margin-top:14px}
+.tile h3{font-size:1rem;font-weight:600;letter-spacing:-.015em}
+.tile p{margin-top:4px;color:var(--muted);font-size:.92rem}
+.minor{font-size:1.05rem;font-weight:600;letter-spacing:-.015em;margin-top:56px}
+.minor+.note{margin-top:6px;color:var(--muted);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{padding:8px 14px;border-radius:999px;font-size:.88rem;color:var(--muted);background:var(--fill);border:1px solid var(--hair)}
+.faq{border-radius:28px;overflow:hidden}
+details+details{border-top:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;justify-content:space-between;gap:16px;font-weight:600;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease);flex:none;margin-top:7px}
+details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details p{padding:0 22px 20px;color:var(--muted);font-size:.93rem;max-width:60ch}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}.flinks a:hover{color:var(--ink)}
+.final{text-align:center}
+.final .cta{justify-content:center}
+.final .glass{border-radius:36px;padding:clamp(40px,8vw,88px) 24px}
+.final p{margin:16px auto 0;color:var(--muted);max-width:40ch}
+footer{padding:32px 0 48px;color:var(--faint);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:879px){
+ nav .links{display:none}nav{padding-left:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scale i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-20 12 12)"/></symbol>
+<symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></symbol>
+<symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="3.6"/><circle cx="12" cy="12" r="1.6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6l1.2-2h5.6L16 6"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7 14h10"/></symbol>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<nav class="glass" aria-label="Main">
+ <a class="brand" href="#top"><svg class="ic"><use href="#i-ring"/></svg>Blackhole</a>
+ <div class="links"><a href="#inside">Explore</a><a href="#controls">Controls</a><a href="#lab">Lab</a><a href="#how">FAQ</a></div>
+ <a class="btn main" href="Kerr_black_hole.html">Launch</a>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap"><div class="copy">
+  <h1>Fly around a spinning black hole</h1>
+  <p class="lede">A real-time simulation where light follows the true paths bent by a rotating black hole. Orbit it, zoom in, and watch space itself get dragged around.</p>
+  <div class="cta"><a class="btn main" href="Kerr_black_hole.html">Open the simulator</a><a class="btn soft" href="#inside">See what’s inside</a></div>
+  <span class="chip glass"><svg class="ic"><use href="#i-hand"/></svg>Drag to orbit, pinch or scroll to zoom</span>
+ </div></div>
+</header>
+
+<main>
+<section class="facts"><div class="wrap"><div class="glass">
+ <div class="fact"><b>Every pixel traced</b><span>Light paths solved, not faked</span></div>
+ <div class="fact"><b>Spin 0 to 0.998</b><span>From still to near maximal</span></div>
+ <div class="fact"><b>Three masses</b><span>Stellar, Sagittarius A*, M87*</span></div>
+ <div class="fact"><b>Eight objects</b><span>Planet to neutron star</span></div>
+</div></div></section>
+<section id="inside"><div class="wrap split">
+ <div><h2>Everything here is physically traced</h2><p class="sub">Each pixel is a ray of light followed through curved space, so what you see is what a real observer would see.</p></div>
+ <div class="list glass">
+  <div class="row"><svg class="ic"><use href="#i-orbit"/></svg><div><h3>Gravitational lensing</h3><p>The far side of the disk bends up and over the black hole, so you see its back and its underside at once.</p></div></div>
+  <div class="row"><svg class="ic"><use href="#i-ring"/></svg><div><h3>Photon ring</h3><p>A thin, bright circle where light loops around the hole before escaping.</p></div></div>
+  <div class="row"><svg class="ic"><use href="#i-spin"/></svg><div><h3>Frame dragging</h3><p>Spin pulls nearby space around with it. Change the spin and the shadow shifts and flattens.</p></div></div>
+  <div class="row"><svg class="ic"><use href="#i-disk"/></svg><div><h3>Glowing accretion disk</h3><p>True Doppler and gravitational redshift: the side moving toward you burns brighter and whiter.</p></div></div>
+  <div class="row"><svg class="ic"><use href="#i-star"/></svg><div><h3>Starfield and Milky Way</h3><p>A full sky behind it all, stretched and mirrored by the lensing.</p></div></div>
+ </div>
+</div></section>
+
+<section id="controls"><div class="wrap">
+ <h2>Every number is yours to change</h2><p class="sub">Open the control panel and reshape the scene while it renders.</p>
+ <div class="tiles">
+  <div class="tile glass"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin</h3><p>Slide from a non-rotating hole to near-maximal spin and watch the shadow flatten and shift.</p></div>
+  <div class="tile glass"><svg class="ic"><use href="#i-eye"/></svg><h3>Viewing angle</h3><p>Edge-on, inclined or top-down, or drag to any angle in between.</p></div>
+  <div class="tile glass"><svg class="ic"><use href="#i-temp"/></svg><h3>Disk temperature</h3><p>Peak temperature from 4,000 K to 40,000 K, from deep orange to blue-white.</p></div>
+  <div class="tile glass"><svg class="ic"><use href="#i-cam"/></svg><h3>Camera and look</h3><p>Distance, exposure, lens glow and surface texture, plus an optional slow orbit.</p></div>
+  <div class="tile glass"><svg class="ic"><use href="#i-orbit"/></svg><h3>Circular orbit</h3><p>Place an orbit at any radius, with or against the spin, and read its measured speed.</p></div>
+  <div class="tile glass"><svg class="ic"><use href="#i-chip"/></svg><h3>Rendering</h3><p>Quality from Low to Ultra. Auto tunes it to your device.</p></div>
+ </div>
+ <div class="tile glass" style="margin-top:14px"><svg class="ic"><use href="#i-key"/></svg><h3>Keyboard</h3><p>Arrow keys orbit, plus and minus zoom, D drops a star, P pauses, and C shows or hides the controls.</p></div>
+</div></section>
+
+<section id="scale"><div class="wrap split flip">
+ <div class="stat glass" aria-live="polite">
+  <div class="g"><div class="k">Mass</div><div class="v" id="m">10 suns</div></div>
+  <div class="g"><div class="k">Event horizon radius, no spin</div><div class="v" id="r">30 km</div><div class="c" id="c">About the width of a city.</div><div class="scale"><i id="bar"></i></div></div>
+ </div>
+ <div><h2>From a single star to a giant</h2><p class="sub">Switch the mass in the simulator and the whole scene rescales, from a collapsed star to the black hole at the center of M87.</p>
+  <div class="seg glass" role="group" aria-label="Black hole mass">
+   <button type="button" aria-pressed="true" data-i="0">Stellar</button>
+   <button type="button" aria-pressed="false" data-i="1">Sagittarius A*</button>
+   <button type="button" aria-pressed="false" data-i="2">M87*</button>
+  </div></div>
+</div></section>
+
+<section id="lab"><div class="wrap split">
+ <div><h2>Tear a star apart</h2><p class="sub">The experiment lab drops a star onto a real orbit. Tides stretch it into a glowing stream that curves around the hole, lensed as it goes.</p>
+  <div class="cta"><a class="btn soft" href="Kerr_black_hole.html"><svg class="ic"><use href="#i-flask"/></svg>Try the lab</a></div></div>
+ <div class="lab glass" role="img" aria-label="A star on an elliptical orbit stretching into a stream as it passes a black hole">
+  <svg viewBox="0 0 520 300"><defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0" stop-color="#ffb35c" stop-opacity=".35"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#4aa3ff" stop-opacity="0"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs>
+  <circle cx="300" cy="150" r="90" fill="url(#g)"/>
+  <ellipse cx="250" cy="150" rx="210" ry="100" transform="rotate(-14 250 150)" fill="none" stroke="rgba(255,255,255,.16)" stroke-dasharray="3 7"/>
+  <path d="M46 238C120 262 220 236 276 176C300 150 326 142 346 156" fill="none" stroke="url(#t)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="300" cy="150" r="20" fill="#000" stroke="#ffe2be" stroke-width="1.5"/>
+  <circle cx="46" cy="238" r="5" fill="#4aa3ff"/></svg>
+ </div>
+</div>
+<div class="wrap">
+ <h3 class="minor">Four ready-made scenarios</h3><p class="note">Pick one in the Experiment lab, or build your own.</p>
+ <div class="tiles" style="margin-top:20px">
+  <div class="tile glass"><h3>Tidal disruption</h3><p>A Sun-like star meets Sagittarius A*.</p></div>
+  <div class="tile glass"><h3>Retrograde shredding</h3><p>The same star, orbiting against the spin.</p></div>
+  <div class="tile glass"><h3>Swallowed whole</h3><p>Around M87*, the star falls in before it tears apart.</p></div>
+  <div class="tile glass"><h3>Gentle flyby</h3><p>A distant pass that the star survives.</p></div>
+ </div>
+ <h3 class="minor">Eight things to drop</h3>
+ <div class="chips"><span>Sun-like star</span><span>Red dwarf</span><span>Blue giant</span><span>Red giant</span><span>White dwarf</span><span>Neutron star</span><span>Brown dwarf</span><span>Jupiter-like planet</span></div>
+ <p class="note" style="margin-top:18px">Drop several at once. Each follows its own exact orbit.</p>
+</div></section>
+
+<section id="how"><div class="wrap split">
+ <div><h2>Built on the real equations</h2><p class="sub">Some things are exact and some are enlarged so you can see them. Here is which is which.</p>
+  <div class="cta"><a class="btn main" href="Kerr_black_hole.html">Open the simulator</a></div></div>
+ <div class="faq glass">
+  <details><summary>How is the black hole drawn?</summary><p>Each pixel follows a ray of light backward through the Kerr spacetime, solved step by step with a fourth-order Runge-Kutta integrator. Lensing, the shadow and the photon ring come out of the equations rather than being painted on.</p></details>
+  <details><summary>Why is one side of the disk brighter?</summary><p>The disk is a thin Novikov-Thorne disk. Brightness and color come from the exact Doppler and gravitational shift of a blackbody spectrum, so gas moving toward you looks hotter and brighter.</p></details>
+  <details><summary>What does spin mean?</summary><p>Spin is shown as a/M, a fraction of the maximum. At 0 the hole doesn’t rotate. At 0.998 it is close to the limit a real black hole can reach.</p></details>
+  <details><summary>What isn’t to scale?</summary><p>Disk temperatures are rescaled so they’re visible, the surface texture is illustrative, and disk motion on screen is not to scale. In the lab, star sizes and the energy spread of the debris are enlarged so a stream forms within seconds. Orbit and escape speeds are not.</p></details>
+  <details><summary>What do I need to run it?</summary><p>A browser with WebGL 2. Quality is set to Auto by default, and you can lower it from the Rendering controls.</p></details>
+ </div>
+</div></section>
+
+<section class="final"><div class="wrap"><div class="glass">
+ <h2>Ready when you are</h2><p>No install and no account. It runs in your browser.</p>
+ <div class="cta"><a class="btn main" href="Kerr_black_hole.html">Open the simulator</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>Blackhole. Real-time general relativity in your browser.</span><div class="flinks"><a href="Kerr_black_hole.html">Simulator</a><a href="#inside">Explore</a><a href="#controls">Controls</a><a href="#lab">Lab</a><a href="#how">FAQ</a><a href="#top">Back to top</a></div></div></footer>
+
+<script>
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* sky: the simulator's own procedural Milky Way and starfield, rendered with its shader */
+ var SKY=`#version 300 es
+precision highp float;
+uniform vec2 uRes;uniform float uPix;uniform float uTime;uniform vec3 uF;uniform vec3 uR;uniform vec3 uU;
+out vec4 fragColor;
+float hash13(vec3 p3){p3=fract(p3*0.1031);p3+=dot(p3,p3.zyx+31.32);return fract((p3.x+p3.y)*p3.z);}
+vec3 hash33(vec3 p3){p3=fract(p3*vec3(0.1031,0.1030,0.0973));p3+=dot(p3,p3.yxz+33.33);return fract((p3.xxy+p3.yxx)*p3.zyx);}
+float vnoise(vec3 p){vec3 i=floor(p);vec3 f=fract(p);f=f*f*f*(f*(f*6.0-15.0)+10.0);
+ float a=mix(mix(hash13(i),hash13(i+vec3(1,0,0)),f.x),mix(hash13(i+vec3(0,1,0)),hash13(i+vec3(1,1,0)),f.x),f.y);
+ float b=mix(mix(hash13(i+vec3(0,0,1)),hash13(i+vec3(1,0,1)),f.x),mix(hash13(i+vec3(0,1,1)),hash13(i+vec3(1,1,1)),f.x),f.y);
+ return mix(a,b,f.z);}
+float fbm(vec3 p){float a=0.5;float s=0.0;for(int i=0;i<4;i++){s+=a*vnoise(p);p=mat3(0.00,0.80,0.60,-0.80,0.36,-0.48,-0.60,-0.48,0.64)*p*2.02+vec3(1.7,9.2,3.1);a*=0.5;}return s;}
+vec3 starTint(float t){vec3 c=mix(vec3(1.0,0.52,0.30),vec3(1.0,0.92,0.80),smoothstep(0.0,0.55,t));return mix(c,vec3(0.62,0.75,1.0),smoothstep(0.5,1.0,t));}
+vec3 starLayer(vec3 d,float scale,float density,float sigma,float gain,float seed){
+ vec3 p=d*scale+seed;vec3 id=floor(p);vec3 h=hash33(id);if(h.x>density)return vec3(0.0);
+ vec3 v=fract(p)-0.5-(hash33(id+7.3)-0.5)*0.5;float pxc=uPix*scale;float sg=max(sigma,0.55*pxc);
+ float flux=(sigma*sigma)/(sg*sg);float prof=exp(-dot(v,v)/(2.0*sg*sg));float mag=pow(hash13(id+9.7),5.0);
+ return starTint(hash13(id+3.1))*prof*flux*(0.12+6.0*mag)*gain;}
+float sq(float x){return x*x;}
+vec3 sky(vec3 d){
+ vec3 c=vec3(0.0);vec3 gn=normalize(vec3(0.25,0.85,0.45));vec3 gx=normalize(cross(gn,vec3(0.0,0.0,1.0)));vec3 gy=cross(gn,gx);
+ vec3 core=normalize(gx*0.8+gy*0.3);float b=dot(d,gn);float cosc=clamp(dot(d,core),-1.0,1.0);
+ vec3 w=d+0.35*vec3(fbm(d*2.5),fbm(d*2.5+11.0),fbm(d*2.5+23.0));
+ float disk=exp(-sq(b/0.10))+0.45*exp(-sq(b/0.32));
+ float bulge=exp(-sq(acos(cosc)/0.38))*exp(-sq(b/0.22));
+ float clouds=fbm(w*7.0)*0.75+fbm(w*19.0)*0.5;
+ float dust=smoothstep(0.42,0.70,fbm(w*9.0+40.0))*exp(-sq(b/0.14));
+ float glow=(disk*(0.25+0.9*clouds)+1.6*bulge)*(1.0-0.85*dust);
+ vec3 tint=mix(vec3(0.55,0.64,1.0),vec3(1.0,0.80,0.58),clamp(bulge*2.0+0.2*max(cosc,0.0),0.0,1.0));
+ c+=tint*glow*0.30;
+ float grain=pow(fbm(d*70.0),3.0)*3.0+pow(fbm(d*150.0+5.0),3.0)*2.0;
+ c+=mix(vec3(0.9,0.85,1.0),vec3(1.0,0.85,0.7),bulge)*grain*disk*(1.0-0.8*dust)*0.12;
+ float neb=smoothstep(0.52,0.80,fbm(w*3.4+70.0))*exp(-sq(b/0.35));
+ float neb2=smoothstep(0.55,0.82,fbm(w*4.2+120.0))*exp(-sq(b/0.30));
+ c+=vec3(0.9,0.18,0.32)*neb*0.10+vec3(0.10,0.55,0.60)*neb2*0.07;
+ float boost=0.6+1.6*disk;
+ c+=starLayer(d,22.0,0.05,0.07,2.4,0.0);c+=starLayer(d,55.0,0.07,0.07,1.3,3.0);
+ c+=starLayer(d,120.0,0.10,0.08,0.8,5.0)*boost;c+=starLayer(d,260.0,0.12,0.09,0.5,7.0)*boost;
+ c+=starLayer(d,560.0,0.14,0.10,0.35,9.0)*(0.5+2.0*disk);
+ vec3 gp=d*14.0+31.0;vec3 gid=floor(gp);vec3 gh=hash33(gid);
+ if(gh.x>0.965){vec3 v=fract(gp)-0.5-(hash33(gid+4.0)-0.5)*0.4;vec3 ax=normalize(hash33(gid+9.0)-0.5+1e-3);
+  float al=dot(v,ax);float pe=length(v-ax*al);
+  float g=exp(-(al*al)/(2.0*0.05*0.05)-(pe*pe)/(2.0*0.016*0.016));
+  c+=mix(vec3(1.0,0.85,0.6),vec3(0.7,0.8,1.0),gh.y)*g*0.5;}
+ return c*3.0;}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-0.5*uRes)/min(uRes.x,uRes.y);
+ vec3 d=normalize(uF+1.3*(uv.x*uR+uv.y*uU));
+ vec3 c=sky(d)*0.2;
+ c*=1.0-dot(uv,uv)*0.5;
+ c=pow(aces(c),vec3(1.0/2.2));
+ c+=(hash13(vec3(gl_FragCoord.xy,fract(uTime)*91.7))-0.5)/255.0;
+ fragColor=vec4(c,1.0);}`;
+ function initSky(){
+  try{
+   var c=document.getElementById('sky'),g=c.getContext('webgl2',{antialias:false,powerPreference:'low-power'});
+   if(!g)return false;
+   function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw 0;return o}
+   var p=g.createProgram();
+   g.attachShader(p,sh(g.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}'));
+   g.attachShader(p,sh(g.FRAGMENT_SHADER,SKY));g.linkProgram(p);
+   if(!g.getProgramParameter(p,g.LINK_STATUS))return false;
+   g.useProgram(p);
+   var U={};['uRes','uPix','uTime','uF','uR','uU'].forEach(function(n){U[n]=g.getUniformLocation(p,n)});
+   var last=0,dirty=true,sy=0,px=0,py=0,q=1,slow=0;
+   function fit(){var s=Math.min(devicePixelRatio||1,2)*q;c.width=Math.max(2,Math.round(innerWidth*s));c.height=Math.max(2,Math.round(innerHeight*s));g.viewport(0,0,c.width,c.height);dirty=true}
+   function frame(t){
+    if(!reduce)requestAnimationFrame(frame);
+    if(!dirty&&t-last<33)return;var dt=t-last;last=t;dirty=false;
+    if(dt>70){if(++slow>10&&q>.55){q*=.85;slow=0;fit();return}}else if(slow>0)slow--;
+    var yaw=(reduce?0:t*0.00005)+sy*0.00045+px*0.08,pit=0.2+py*0.05+Math.min(sy,4000)*0.00004;
+    var cp=Math.cos(pit),f=[cp*Math.sin(yaw),Math.sin(pit),-cp*Math.cos(yaw)];
+    var r=[-f[2],0,f[0]],rl=Math.hypot(r[0],r[2])||1;r=[r[0]/rl,0,r[2]/rl];
+    var u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+    g.uniform2f(U.uRes,c.width,c.height);g.uniform1f(U.uPix,1.3/Math.min(c.width,c.height));g.uniform1f(U.uTime,t*0.001);
+    g.uniform3fv(U.uF,f);g.uniform3fv(U.uR,r);g.uniform3fv(U.uU,u);
+    g.drawArrays(g.TRIANGLES,0,3)}
+   fit();addEventListener('resize',fit);
+   addEventListener('scroll',function(){sy=scrollY;dirty=true},{passive:true});
+   if(!reduce&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;dirty=true});
+   requestAnimationFrame(frame);
+   return true;
+  }catch(e){return false}
+ }
+ var glOk=initSky();
+ /* fallback stars, only when WebGL2 is unavailable */
+ var cv=document.getElementById('stars'),cx=cv.getContext('2d'),S=[],W,H,dpr=Math.min(devicePixelRatio||1,2);
+ function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  S=[];var n=Math.round(W*H/5200);for(var i=0;i<n;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,p:Math.random()*6.28,s:.4+Math.random()*1.2,w:Math.random()<.18?1:0})}
+ function draw(t){cx.clearRect(0,0,W,H);
+  for(var i=0;i<S.length;i++){var s=S[i],a=.35+.45*Math.sin(s.p+t*.0004*s.s);
+   cx.fillStyle=s.w?'rgba(255,200,150,'+a+')':'rgba(200,220,255,'+a+')';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
+  if(!reduce)requestAnimationFrame(draw)}
+ if(!glOk){size();addEventListener('resize',size);requestAnimationFrame(draw)}else cv.hidden=true;
+ /* scale selector */
+ var D=[{m:'10 suns',r:'30 km',c:'About the width of a city.',w:'6%'},
+        {m:'4.3 million suns',r:'12.7 million km',c:'About a fifth of Mercury’s orbit.',w:'46%'},
+        {m:'6.5 billion suns',r:'19 billion km',c:'Over four times the radius of Neptune’s orbit.',w:'100%'}];
+ var bar=document.getElementById('bar');
+ function set(i){var d=D[i];m.textContent=d.m;r.textContent=d.r;c.textContent=d.c;bar.style.setProperty('--w',d.w);
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.i==i)})}
+ document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){set(+b.dataset.i)})});
+ set(0);
+})();
+</script>
+</body>
+</html>
