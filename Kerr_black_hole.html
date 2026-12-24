@@ -118,6 +118,38 @@ dl.stats dd{margin:0;font-size:.88rem;font-weight:500;text-align:right;flex:none
 .nogl[hidden],.panel[hidden],.hud[hidden]{display:none}
 @media (max-width:520px){.dock{max-width:none}.panel{border-radius:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* spacing and alignment: one margin for the title, the panel, the bar and Home */
+:root{--gut:14px;--faint:rgba(235,235,245,.58)}@media (min-width:760px) and (min-height:501px){:root{--gut:20px}}
+.title{left:max(var(--gut),env(safe-area-inset-left,0px));right:max(var(--gut),env(safe-area-inset-right,0px));gap:4px}
+.title h1{line-height:40px;font-size:clamp(1.75rem,3vw + 1rem,2.3rem)}.title p{text-wrap:pretty;text-shadow:0 1px 8px rgba(0,0,0,.7)}.chip{margin-top:8px;padding:7px 13px}.title .hint{margin-top:4px;color:var(--muted)}
+.home{right:max(var(--gut),env(safe-area-inset-right,0px));min-height:40px;background-color:rgba(9,9,14,.5)}
+.dock{left:max(var(--gut),env(safe-area-inset-left,0px));right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + var(--gut))}
+.panel{padding:8px 14px 18px;gap:22px;max-height:min(calc(100vh - 330px),640px);max-height:min(calc(100dvh - 330px),640px);background-color:rgba(9,9,14,.62)}.bar{background-color:rgba(9,9,14,.62)}
+.grabber{margin:6px 0 -6px}.gl{margin:0 2px 8px}.note{margin-inline:2px}.slider{padding:12px 16px 10px}
+.tiles button{display:flex;flex-direction:column;justify-content:center;min-height:64px}.row3 button{min-height:46px}
+.toggle{flex:1 1 0;padding:12px 10px}.toggle.primary{flex:1 1 0}.chips{gap:8px;padding:2px 0 0}.chips button:not([aria-pressed="true"]){background-color:rgba(9,9,14,.55)}
+body:has(#panel:not([hidden])) .hint{display:none}
+@media (max-width:360px){#toggle svg{display:none}}
+.hud{background-color:rgba(9,9,14,.78)}.panel,.bar{background-color:rgba(9,9,14,.78)}
+@media (min-height:821px){body:has(#hud:not([hidden])) .panel{max-height:min(calc(100vh - 450px),640px)}}
+@media (max-height:820px){body:has(#hud:not([hidden])):has(#panel:not([hidden])) :is(.title p,.title .chip){display:none}}
+@media (max-height:500px) and (min-width:640px){.hud{position:fixed;top:64px;right:max(var(--gut),env(safe-area-inset-right,0px));width:min(250px,calc(100vw - 482px));min-width:170px}}
+@media (max-height:500px){.title h1{font-size:1.5rem}.title p{display:none}.chip{margin-top:2px}.panel{max-height:calc(100vh - 142px);max-height:calc(100dvh - 142px)}body:has(#panel:not([hidden])) .title{visibility:hidden}}
+.title h1 .tag{display:inline-block;margin-left:10px;padding:.42em .8em .4em .88em;border-radius:99px;font-size:.66rem;font-weight:700;line-height:1;letter-spacing:.08em;vertical-align:middle;position:relative;top:-2px;color:#fff;-webkit-text-fill-color:#fff;background:rgba(9,9,14,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+/* one look for every control */
+.gl{font-size:.95rem;font-weight:600;color:var(--ink);letter-spacing:-.015em;margin-bottom:10px}
+.group>*+*{border-top:1px solid var(--hair)}.panel{gap:26px}.slider{padding:14px 16px 10px}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#fff,#d9dce4);color:#000;font-weight:600;box-shadow:inset 0 1px 0 #fff,0 2px 12px rgba(200,214,255,.28)}.seg button[aria-pressed="true"] small{color:rgba(0,0,0,.62)}
+.tiles small::first-letter{text-transform:uppercase}.note{font-size:.8rem}dl.stats :is(sup,sub){line-height:0;font-size:.72em}dl.stats dt,dl.stats dd{line-height:1.4}
+.cell select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.cell{position:relative}
+.dd{flex:none;width:min(62%,176px);min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 9px 14px;border-radius:12px;font-size:.92rem;text-align:left;background:rgba(255,255,255,.09)}.dd span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dd svg{flex:none;width:16px;height:16px;fill:none;stroke:#b4b8c6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.dd[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddm{position:fixed;z-index:20;padding:6px;border-radius:18px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background-color:rgba(14,14,20,.94)}.ddm button{display:block;width:100%;min-height:42px;padding:9px 14px;border-radius:12px;background:transparent;text-align:left;font-size:.92rem;white-space:nowrap}@media (hover:hover){.ddm button:hover{background:var(--fill-2)}}.ddm button[aria-selected=true]{background:linear-gradient(180deg,#fff,#d9dce4);color:#000;font-weight:600}
+.about{background:var(--fill);border-radius:20px}.about summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:10px 16px;font-weight:600;font-size:.95rem;cursor:pointer;list-style:none}.about summary::-webkit-details-marker{display:none}.about summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 0;border:solid #b4b8c6;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.about[open] summary::after{transform:translateY(4px) rotate(225deg)}.about .note{margin:0 16px 16px}
+.chips{padding-right:11%;cursor:grab}.chips.pull{cursor:grabbing}.chips.pull button{pointer-events:none}
+.grabber{touch-action:none;cursor:grab}.panel.pulled{transition:none;animation:none!important}input[type=range]{touch-action:pan-y}
+@media (pointer:coarse){.keys{display:none}}
+@media (pointer:fine){.panel{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}}
 </style></head><body>
 
 <canvas id="gl" role="img" aria-label="Real-time rendering of a spinning black hole, its accretion disk and the lensed starfield behind it"></canvas>
@@ -126,7 +158,7 @@ dl.stats dd{margin:0;font-size:.88rem;font-weight:500;text-align:right;flex:none
 <a class="home glass" href="index.html" aria-label="Back to the landing page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Home</a>
 
 <header class="title">
-  <h1>Blackhole</h1>
+  <h1>Blackhole<span class="tag">BASIC</span></h1>
   <p>Exact light paths around a spinning mass, traced per pixel.</p>
   <div class="chip" id="readout" aria-live="off"></div>
   <p id="hint" class="hint">Drag to orbit. Pinch or scroll to zoom.</p>
@@ -204,14 +236,16 @@ dl.stats dd{margin:0;font-size:.88rem;font-weight:500;text-align:right;flex:none
         <label class="cell" for="res"><span>Resolution</span><select id="res"><option value="auto" selected>Auto</option><option value="720">HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">QHD 1440p</option><option value="2160">4K UHD</option></select></label>
       </div>
       <p class="note" id="perf" style="margin-top:8px"></p>
-      <p class="note" style="margin-top:6px">Keys: arrows orbit, + and - zoom, D drops a star, P pauses, C toggles controls.</p>
+      <p class="note keys" style="margin-top:6px">Keys: arrows orbit, + and - zoom, D drops a star, P pauses, C toggles controls.</p>
     </div>
     <div>
       <h2 class="gl">Measurements</h2>
       <div class="group"><dl class="stats" id="stats"></dl></div>
     </div>
+    <details class="about"><summary>About the physics</summary>
     <p class="note">Each pixel integrates a null geodesic of the Kerr metric (Carter constants, Mino time, 4th-order Runge-Kutta) from a camera at rest in the local frame of a zero-angular-momentum observer. The disk is a Novikov-Thorne thin disk. Brightness and colour use the exact shift g = E<sub>cam</sub> / [u<sup>t</sup>(E &minus; &Omega;L)] and Planck spectra. Temperatures are rescaled to be visible, the surface texture is illustrative, and disk motion on screen is not to scale.</p>
     <p class="note">The experiment lab moves the star and every piece of debris on exact equatorial Kerr geodesics (conserved E and L, Mino time, 4th-order Runge-Kutta). The tidal radius is R<sub>*</sub>(M<sub>bh</sub>/M<sub>*</sub>)<sup>1/3</sup>. Past that radius the star is replaced by a cloud of test particles. The spread in orbital energy and the size of the star are enlarged so that the stream is visible within seconds. Orbit and escape speeds are not. Several objects can fall at once: each follows its own exact geodesic, all their debris shares one cloud, and they do not pull on each other. Sizes are enlarged, and the planet and brown dwarf are drawn glowing so that they are visible.</p>
+    </details>
   </section>
   <div class="chips" id="typeRow" role="group" aria-label="Object to drop"></div>
   <div class="bar glass">
@@ -229,6 +263,61 @@ dl.stats dd{margin:0;font-size:.88rem;font-weight:500;text-align:right;flex:none
     el.addEventListener('input', () => fill(el));
     fill(el);
   });
+})();
+</script>
+<script>
+/* how the controls behave: branded lists, safe scrolling, strips you can pull */
+(() => {
+  /* ---- lists ---- */
+  const V = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value'); let menu = null, from = null;
+  const shut = back => { if (!menu) return; menu.remove(); menu = null; from.setAttribute('aria-expanded', 'false'); if (back) from.focus({ preventScroll: true }); from = null; };
+  document.querySelectorAll('.cell select').forEach(s => {
+    const b = document.createElement('button'), name = s.closest('label').querySelector('span').textContent; b.type = 'button'; b.className = 'dd'; s.tabIndex = -1; s.setAttribute('aria-hidden', 'true');
+    b.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'; b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); s.after(b);
+    const show = () => { const o = s.options[s.selectedIndex]; b.firstChild.textContent = o ? o.textContent : ''; b.setAttribute('aria-label', name + ': ' + b.firstChild.textContent); };
+    Object.defineProperty(s, 'value', { get() { return V.get.call(this); }, set(v) { V.set.call(this, v); show(); } });
+    s.addEventListener('change', show); new MutationObserver(show).observe(s, { childList: true }); show();
+    const open = () => {
+      if (from === b) return shut(true); shut(); from = b; b.setAttribute('aria-expanded', 'true');
+      menu = document.createElement('div'); menu.className = 'ddm glass'; menu.setAttribute('role', 'listbox'); menu.setAttribute('aria-label', name);
+      [...s.options].forEach((o, i) => { const k = document.createElement('button'); k.type = 'button'; k.textContent = o.textContent; k.setAttribute('role', 'option'); k.setAttribute('aria-selected', String(i === s.selectedIndex));
+        k.onclick = () => { shut(true); if (s.selectedIndex !== i) { s.selectedIndex = i; s.dispatchEvent(new Event('change', { bubbles: true })); } show(); }; menu.append(k); });
+      document.body.append(menu); const r = b.getBoundingClientRect(), H = menu.scrollHeight + 2, dn = innerHeight - r.bottom - 18, up = r.top - 18, below = dn >= Math.min(H, 220) || dn >= up, w = Math.max(r.width, menu.offsetWidth), mh = Math.min(H, below ? dn : up);
+      menu.style.cssText = `width:${w}px;left:${Math.max(10, Math.min(r.right - w, innerWidth - w - 10))}px;max-height:${mh}px;top:${below ? r.bottom + 6 : r.top - 6 - mh}px`;
+      const c = menu.querySelector('[aria-selected=true]') || menu.firstChild; if (c) c.focus({ preventScroll: true }), menu.scrollTop = c.offsetTop - mh / 2 + 20;
+      menu.addEventListener('keydown', e => { const L = [...menu.children], i = L.indexOf(document.activeElement), n = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: L.length - 1 }[e.key]; e.stopPropagation(); if (n !== undefined) { e.preventDefault(); L[(n + L.length) % L.length].focus(); } else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); shut(true); } });
+    };
+    s.closest('label').addEventListener('click', e => { e.preventDefault(); open(); });
+  });
+  addEventListener('pointerdown', e => { if (menu && !menu.contains(e.target) && !from.closest('label').contains(e.target)) shut(); }, true);
+  addEventListener('resize', () => shut()); const panel = document.getElementById('panel'); panel.addEventListener('scroll', () => shut());
+  addEventListener('keydown', e => { if (menu && e.key === 'Escape') { e.stopImmediatePropagation(); shut(true); } }, true);
+
+  /* ---- scrolling the panel with a finger never changes a setting ---- */
+  let g = null, rolled = -1e9; const stop = e => { e.stopImmediatePropagation(); e.preventDefault(); };
+  panel.addEventListener('scroll', e => { rolled = e.timeStamp; if (g) g.roll = true; });
+  addEventListener('pointerdown', e => { const r = e.target.matches && e.target.matches('input[type=range]') ? e.target : null; g = panel.contains(e.target) ? { id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse', late: e.timeStamp - rolled < 140, r, v: r && r.value, far: 0 } : null; }, true);
+  addEventListener('pointermove', e => { if (!g || e.pointerId !== g.id) return; const dx = Math.abs(e.clientX - g.x), dy = Math.abs(e.clientY - g.y); g.far = Math.max(g.far, dx, dy); if (g.r && !g.roll && dx > 7 && dx > dy * 1.2) g.go = true; }, true);
+  const keep = e => { if (!g || !g.touch || g.go || e.target !== g.r || !e.isTrusted) return; stop(e); if (g.r.value !== g.v) g.r.value = g.v; };
+  addEventListener('input', keep, true); addEventListener('change', keep, true); addEventListener('keydown', () => { g = null; }, true);
+  addEventListener('click', e => { if (g && g.touch && e.isTrusted && e.detail && panel.contains(e.target) && (g.roll || g.late || g.far > 10) && !e.target.matches('input[type=range]')) stop(e); }, true);
+
+  /* ---- the star strip: pull it with the mouse or use the wheel ---- */
+  const strip = document.getElementById('typeRow'); let d = null, moved = false;
+  strip.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { strip.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  strip.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse' && !e.button) d = { x: e.clientX, s: strip.scrollLeft }; });
+  addEventListener('pointermove', e => { if (!d) return; const m = e.clientX - d.x; if (Math.abs(m) > 5) { moved = true; strip.classList.add('pull'); } if (moved) strip.scrollLeft = d.s - m; });
+  const drop = () => { d = null; strip.classList.remove('pull'); }; addEventListener('pointerup', drop); addEventListener('pointercancel', drop); addEventListener('blur', drop);
+  strip.addEventListener('click', e => { if (moved && e.detail) stop(e); moved = false; }, true);
+  new MutationObserver(() => { const b = strip.querySelector('[aria-pressed=true]'); if (!b || d) return; const r = b.getBoundingClientRect(), q = strip.getBoundingClientRect(); if (r.left < q.left || r.right > q.right - q.width * .1) strip.scrollTo({ left: strip.scrollLeft + r.left - q.left - q.width / 2 + r.width / 2, behavior: 'smooth' }); }).observe(strip, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+
+  /* ---- pull the handle down to close the panel ---- */
+  const fold = document.getElementById('fold'); let f = null, ate = false;
+  fold.addEventListener('pointerdown', e => { ate = false; f = { y: e.clientY, d: 0 }; try { fold.setPointerCapture(e.pointerId); } catch (_) {} });
+  fold.addEventListener('pointermove', e => { if (!f) return; f.d = Math.max(0, e.clientY - f.y); if (f.d > 5) { ate = true; panel.classList.add('pulled'); panel.style.transform = `translateY(${f.d}px)`; panel.style.opacity = Math.max(.25, 1 - f.d / 300); } });
+  const end = e => { if (!f) return; const k = f.d; f = null; panel.style.transform = panel.style.opacity = ''; panel.classList.remove('pulled'); if (k > 56 && e.type === 'pointerup') { ate = false; fold.click(); ate = true; } };
+  fold.addEventListener('pointerup', end); fold.addEventListener('pointercancel', end);
+  fold.addEventListener('click', e => { if (ate && e.isTrusted) { ate = false; stop(e); } }, true);
 })();
 </script>
 <script>
