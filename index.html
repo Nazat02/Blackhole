@@ -3,7 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blackhole: fly around a spinning black hole</title>
+<title>Black Hole Simulator: fly around a spinning black hole | Blackhole</title>
+<meta name="description" content="Free black hole simulator in your browser. Orbit a spinning Kerr black hole, see gravitational lensing live, and drop a star in to watch it tear apart.">
+<meta name="author" content="Md. Shaikhul Hadis Nazat">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://nazat02.github.io/Blackhole/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Blackhole">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blackhole">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Black Hole Simulator: fly around a spinning black hole | Blackhole">
+<meta property="og:description" content="Free black hole simulator in your browser. Orbit a spinning Kerr black hole, see gravitational lensing live, and drop a star in to watch it tear apart.">
+<meta property="og:url" content="https://nazat02.github.io/Blackhole/">
+<meta property="og:image" content="https://nazat02.github.io/Blackhole/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing spinning black hole beside the words Fly around a spinning black hole">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Black Hole Simulator: fly around a spinning black hole | Blackhole">
+<meta name="twitter:description" content="Free black hole simulator in your browser. Orbit a spinning Kerr black hole, see gravitational lensing live, and drop a star in to watch it tear apart.">
+<meta name="twitter:image" content="https://nazat02.github.io/Blackhole/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nazat02.github.io/Blackhole/#site", "name": "Blackhole", "url": "https://nazat02.github.io/Blackhole/", "inLanguage": "en"}, {"@type": "WebApplication", "@id": "https://nazat02.github.io/Blackhole/#app", "name": "Blackhole Basic", "url": "https://nazat02.github.io/Blackhole/", "description": "Free black hole simulator in your browser. Orbit a spinning Kerr black hole, see gravitational lensing live, and drop a star in to watch it tear apart.", "image": "https://nazat02.github.io/Blackhole/og-image.jpg", "screenshot": "https://nazat02.github.io/Blackhole/screenshot-wide.jpg", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires WebGL 2", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://opensource.org/license/mit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Md. Shaikhul Hadis Nazat"}, "featureList": ["Real-time Kerr black hole ray tracing", "Gravitational lensing and photon ring", "Novikov-Thorne accretion disk", "Tidal disruption lab with eight objects", "Stellar, Sagittarius A* and M87* masses"]}, {"@type": "FAQPage", "@id": "https://nazat02.github.io/Blackhole/#faq", "mainEntity": [{"@type": "Question", "name": "How is the black hole drawn?", "acceptedAnswer": {"@type": "Answer", "text": "Each pixel follows a ray of light backward through the Kerr spacetime, solved step by step with a fourth-order Runge-Kutta integrator. Lensing, the shadow and the photon ring come out of the equations rather than being painted on."}}, {"@type": "Question", "name": "Why is one side of the disk brighter?", "acceptedAnswer": {"@type": "Answer", "text": "The disk is a thin Novikov-Thorne disk. Brightness and color come from the exact Doppler and gravitational shift of a blackbody spectrum, so gas moving toward you looks hotter and brighter."}}, {"@type": "Question", "name": "What does spin mean?", "acceptedAnswer": {"@type": "Answer", "text": "Spin is shown as a/M, a fraction of the maximum. At 0 the hole doesn’t rotate. At 0.998 it is close to the limit a real black hole can reach."}}, {"@type": "Question", "name": "What isn’t to scale?", "acceptedAnswer": {"@type": "Answer", "text": "Disk temperatures are rescaled so they’re visible, the surface texture is illustrative, and disk motion on screen is not to scale. In the lab, star sizes and the energy spread of the debris are enlarged so a stream forms within seconds. Orbit and escape speeds are not."}}, {"@type": "Question", "name": "What do I need to run it?", "acceptedAnswer": {"@type": "Answer", "text": "A browser with WebGL 2. Quality is set to Auto by default, and you can lower it from the Rendering controls."}}]}]}</script>
 <meta name="claude:search" content="Landing page for Blackhole, an interactive real-time Kerr black hole simulator. Dark glass, cosmic look over a still, high-resolution Milky Way. Explains lensing, the photon ring, frame dragging, a mass selector for stellar, Sagittarius A* and M87* black holes, every control, the experiment lab with eight objects and four scenarios, and a FAQ on how the physics works. Similar to a black hole simulator or general relativity visualisation site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

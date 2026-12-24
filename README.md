@@ -7,6 +7,10 @@ Real relativity, live on your screen. Drag to orbit, feed it a star, and watch g
 </p>
 
 <p align="center">
+<a href="https://nazat02.github.io/Blackhole/"><b>Play Basic now</b></a>
+</p>
+
+<p align="center">
 <a href="#blackhole-basic">Blackhole Basic</a> ·
 <a href="#blackhole-pro">Blackhole PRO</a> ·
 <a href="#basic-or-pro">Compare</a> ·
@@ -42,7 +46,8 @@ Most black hole pictures are paintings. This one is solved. Every pixel is a ray
 
 ### Start now
 
-- **Online:** open the website link in the **About** box of this repository.
+- **Online:** open **[nazat02.github.io/Blackhole](https://nazat02.github.io/Blackhole/)**.
+- **As an app:** open that page on your phone and choose "Add to Home screen" or "Install" in the browser menu.
 - **On your device:** download the repository, keep the files together, and open `index.html`.
 
 Nothing to build and nothing to set up.
@@ -254,6 +259,8 @@ Physicist AI is part of PRO and talks to the AI company you choose through your 
 | `Kerr_black_hole.html` | The Basic simulator, in one file |
 | `pro.html` | The landing page of Blackhole PRO |
 | `preview-*.jpg` | The pictures on this page |
+| `site.webmanifest`, icons and screenshots | Let you install Basic like an app |
+| `sitemap.xml`, `og-image.jpg` | For search engines and link previews |
 
 ---
 
