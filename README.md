@@ -13,13 +13,14 @@ Real relativity, live on your screen. Drag to orbit, feed it a star, and watch g
 <p align="center">
 <a href="#blackhole-basic">Blackhole Basic</a> ·
 <a href="#blackhole-pro">Blackhole PRO</a> ·
+<a href="#voyage">Voyage</a> ·
 <a href="#basic-or-pro">Compare</a> ·
 <a href="#the-physics">The physics</a> ·
 <a href="#questions">Questions</a>
 </p>
 
 <p align="center">
-<a href="https://physicistai.gumroad.com/l/Blackhole-PRO"><img src="preview-pro.jpg" width="100%" alt="Blackhole PRO: a glowing white black hole beside the words Touch the edge of the universe"></a>
+<a href="https://physicistai.gumroad.com/l/Blackhole-PRO"><img src="preview-pro-voyage.jpg" width="100%" alt="The Earth from space with its real clouds, beside the words Leave Earth. Outlive the Sun."></a>
 </p>
 
 <p align="center">
@@ -32,9 +33,18 @@ Real relativity, live on your screen. Drag to orbit, feed it a star, and watch g
 
 **Blackhole Basic** is free and lives in this repository. It gives you one spinning black hole, traced live, with a full experiment lab.
 
-**Blackhole PRO** is the whole universe. Fall past the horizon, merge two black holes, cross a wormhole, map more than 740,000 real galaxies and quasars, visit the Solar System as it is right now, and ask Physicist AI about anything you see.
+**Blackhole PRO** is a living universe. Leave Earth at your real size, fly to other galaxies, watch stars die and new ones begin. Fall past the horizon, merge two black holes, cross a wormhole, map more than 740,000 real galaxies and quasars, and ask Physicist AI about anything you see.
 
-Both run in a normal web browser, on a phone, a tablet, a laptop or a large monitor. No account needed.
+## What is new in PRO
+
+- **Voyage:** fly the universe in first person, at true size, with physics on or off.
+- **Real clouds on Earth,** from daily satellite pictures, plus live sunspots and auroras.
+- **New planets and supernovae** that join by themselves when you are online.
+- **Stars that die, and what comes next:** explosion, spreading cloud, new nursery, young stars.
+- **71 of the earliest galaxies** found by Webb, as they were and as physics expects them today.
+- **86 nebulae** in Voyage, each at its real place and size.
+
+Both versions run in a normal web browser, on a phone, a tablet, a laptop or a large monitor. No account needed.
 
 ---
 
@@ -114,6 +124,45 @@ PRO keeps everything you love in Basic and opens the rest of the cosmos around i
 <a href="https://physicistai.gumroad.com/l/Blackhole-PRO"><b>Get Blackhole PRO on Gumroad</b></a>
 </p>
 
+### Voyage
+
+**You have only ever seen the past. Now you can go and meet the rest.**
+
+The light you see from Andromeda is 2.5 million years old. Most space simulations pin that old picture to a map. In Voyage, everything has an age, and it changes as you get closer.
+
+There is no ship and no cockpit. You float above Earth at your real size, and from there you can reach another galaxy without a loading screen.
+
+**Choose how you travel:**
+
+- **Free.** Physics is off, for you only. Fly far faster than light, look back, and see Earth's past. The universe still follows its rules.
+- **Quick.** Exact special relativity, told in seconds. At 99% of light speed, Proxima Centauri is about 7 months away on your clock and 4.3 years on Earth's.
+- **Real time.** Nothing is skipped. The trip goes on while the app is closed. You can honestly say, "I am six months into my trip to Andromeda."
+
+**Watch it change:**
+
+<p align="center"><img src="preview-pro-first-galaxies.jpg" width="100%" alt="The galaxy MoM-z14 as a small blue cloud 280 million years after the Big Bang, and as a large golden galaxy today"></p>
+
+- **Fly closer** and you meet newer light. Halfway to Andromeda, you see it as it was 1.25 million years ago.
+- **From Earth, Play, Now.** See the old picture, watch the years pass, and see what physics expects today.
+- **Arrive in the future.** With physics on, time passes while you travel. Leave for Andromeda today and you see it about 5 million years after the picture you left with.
+
+**Stay for the end of a star:**
+
+<p align="center"><img src="preview-pro-star.jpg" width="100%" alt="Six moments of Betelgeuse: the star today, its explosion, the spreading cloud, a new nebula, and a family of young stars after 15 million years"></p>
+
+Betelgeuse explodes, its cloud sweeps up the gas around it, and new stars begin where one star died. Then go home and watch the Sun swell to 256 times its size.
+
+**A universe that updates itself:**
+
+- **Clouds:** daily images from the NOAA-20 satellite, through NASA GIBS
+- **Sunspots, flares and auroras:** NOAA Space Weather Prediction Center
+- **New planets:** NASA Exoplanet Archive data
+- **New supernova candidates:** the ZTF survey, sorted by ALeRCE, marked "Candidate" until confirmed
+
+**What is waiting:** 83,000 stars in 3D, 6,500 planets of other suns, 4,100 pulsars, 86 nebulae, 71 of the earliest Webb galaxies and 52 hidden discoveries.
+
+Places and distances are measured. The future is worked out with physics, and Voyage tells you what is sure, what is likely and what is theory.
+
 ### Fall in. Then keep going.
 
 Ride toward the horizon, cross it, and see what theory says lies beyond: fuzzballs, holography, firewalls and string stars. Then dive to the smallest scales, where ideas from string theory and quantum gravity take over.
@@ -192,6 +241,10 @@ Open it, read it, and change it for your own personal, learning and research use
 | Spinning black hole, traced live | Yes | Yes |
 | Experiment lab with eight objects | Yes | Yes |
 | Stellar, Sagittarius A\* and M87\* | Yes | Yes |
+| Voyage: fly the universe in first person | – | Yes |
+| Live clouds, sunspots, auroras, planets and supernovae | – | Yes |
+| Stars that die and new ones that form | – | Yes |
+| The earliest Webb galaxies, then and now | – | 71 |
 | Fall past the horizon | – | Yes |
 | Merging black holes, with sound | – | Yes |
 | White hole, wormhole and multiverse | – | Yes |
@@ -222,7 +275,14 @@ Both versions share the same heart: exact light paths in the Kerr spacetime, Ein
 - **Falling objects.** Stars and their debris follow exact equatorial Kerr geodesics. The tidal radius decides when a star comes apart.
 - **Made visible.** Disk temperatures are rescaled so your eye can see them, and star sizes and debris spread are enlarged so a stream forms within seconds. Orbit and escape speeds are kept exact.
 
-PRO adds the Friedmann equations for the growing universe, dark matter halos and MOND for galaxies, lensing by galaxy clusters, and merger remnants set by numerical-relativity fits. Its results are checked live against published values.
+**PRO adds:**
+
+- **Light delay.** You see everything as it was when its light left, with the expansion of space included.
+- **Special relativity.** Every ray in Voyage goes through the exact Lorentz transformation: the sky crowds ahead, colours shift, lengths shrink and clocks slow down.
+- **Gravity in Voyage.** Turn off the engine and planets, stars or the whole galaxy pull you, dark matter included.
+- **Lives of stars.** The Sun follows published stellar models, from today to a white dwarf.
+
+It also adds the Friedmann equations for the growing universe, dark matter halos and MOND for galaxies, lensing by galaxy clusters, and merger remnants set by numerical-relativity fits. Its results are checked live against published values.
 
 White holes, wormholes, the multiverse and the inside of a black hole are theoretical physics: built on real equations and published ideas, and still waiting for an observation.
 
@@ -233,7 +293,7 @@ White holes, wormholes, the multiverse and the inside of a black hole are theore
 - **Students** who want to see the idea before the equation.
 - **Teachers** with a tablet, a laptop or a projector.
 - **Researchers** who want to fit data and take every number with them, with PRO.
-- **Creators and dreamers** who want to dim the lights and fly.
+- **Creators and dreamers** who want to dim the lights and leave the planet.
 
 ---
 
@@ -244,6 +304,9 @@ A modern browser with WebGL 2. Quality tunes itself to your device, and you can 
 
 **Does it work on my phone?**
 Yes. Both versions are built for touch, upright and sideways.
+
+**Does PRO need the internet?**
+The app runs from your own device. Being online adds the live parts: clouds, sunspots, auroras, new planets, new supernovae and Physicist AI.
 
 **Is PRO a subscription?**
 No. You pay once.
@@ -259,6 +322,7 @@ Physicist AI is part of PRO and talks to the AI company you choose through your 
 | `Kerr_black_hole.html` | The Basic simulator, in one file |
 | `pro.html` | The landing page of Blackhole PRO |
 | `preview-*.jpg` | The pictures on this page |
+| `pro-video.mp4`, `pro-video.jpg` | A short video of Blackhole PRO |
 | `site.webmanifest`, icons and screenshots | Let you install Basic like an app |
 | `sitemap.xml`, `og-image.jpg` | For search engines and link previews |
 
@@ -268,13 +332,13 @@ Physicist AI is part of PRO and talks to the AI company you choose through your 
 
 **Blackhole Basic** (`index.html` and `Kerr_black_hole.html`) is released under the [MIT License](LICENSE).
 
-**Blackhole PRO,** its landing page `pro.html` and the `preview-pro*.jpg` pictures are not covered by the MIT License. All rights reserved. PRO is licensed for personal, learning and research use. Rehosting, resale and commercial use are not permitted, and anything else needs written permission from the author.
+**Blackhole PRO,** its landing page `pro.html`, the `preview-pro*.jpg` pictures and the PRO video are not covered by the MIT License. All rights reserved. PRO is licensed for personal, learning and research use. Rehosting, resale and commercial use are not permitted, and anything else needs written permission from the author.
 
 © 2026 Md. Shaikhul Hadis Nazat
 
 ---
 
-<p align="center"><b>Your horizon is waiting.</b></p>
+<p align="center"><b>Leave Earth. Outlive the Sun.</b></p>
 
 <p align="center">
 <a href="https://physicistai.gumroad.com/l/Blackhole-PRO"><b>Get Blackhole PRO</b></a>
