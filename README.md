@@ -20,7 +20,7 @@ Real relativity, live on your screen. Drag to orbit, feed it a star, and watch g
 </p>
 
 <p align="center">
-<a href="https://physicistai.gumroad.com/l/Blackhole-PRO"><img src="preview-pro-voyage.jpg" width="100%" alt="The Earth from space with its real clouds, beside the words Leave Earth. Outlive the Sun."></a>
+<a href="https://physicistai.gumroad.com/l/Blackhole-PRO"><img src="preview-pro-banner.jpg" width="100%" alt="A glowing white black hole beside the words Leave Earth. Outlive the Sun."></a>
 </p>
 
 <p align="center">
